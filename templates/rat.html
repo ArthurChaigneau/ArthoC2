@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Infos du Rat{% endblock %}
+
+{% block content %}
+
+<!-- En-tête -->
+<div class="row mb-4">
+    <div class="col-6">
+        <h1 class="fw-bold">Rat : {{ rat.iuc }}</h1>
+        {% if recent %}
+            🟢 Connecté
+        {% else %}
+            🔴 Déconnecté
+        {% endif %}
+        <h2 class="fw-bold">{{ rat.user }}</h2>
+    </div>
+    <div class="col-6">
+        <form action="{%  url 'delete_rapports' rat.iuc %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-solid theme-danger">
+                Supprimer les rapports
+            </button>
+        </form>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+<div class="accordion accordion-gap">
+  {% for rapport in rapports %}
+    <details class="accordion-item" name="accordionExample">
+        <summary class="accordion-header">
+            {{ rapport.module }} {{ rapport.date }}
+        </summary>
+        <div class="accordion-body">
+            {% if rapport.module == "screenshot" or rapport.module == "camera" %}
+                <img src="data:image/png;base64,{{ rapport.retour }}"
+             style="max-width: 200px; max-height: 100px; width: auto; height: auto;"
+             alt="Screenshot">
+
+            {% else %}
+                {{ rapport.retour }}
+            {% endif %}
+
+
+
+        </div>
+    </details>
+  {% endfor %}
+</div>
+
+{% endblock %}
