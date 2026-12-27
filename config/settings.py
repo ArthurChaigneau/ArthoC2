@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-$bwp$7m*rqa6jn7yiez7j*+__tjr%g4g4y++oc061sw!-2^oy0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["git.noldoran.ovh"]
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/index/"
 DATA_UPLOAD_MAX_MEMORY_SIZE = 50 * 1024 * 1024
